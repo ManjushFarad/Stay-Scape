@@ -16,4 +16,17 @@
       form.classList.add('was-validated')
     }, false)
   })
+
+  // Auto-close responsive navbar on mobile & tablet when a navigation link is clicked
+  const navbarCollapse = document.getElementById('navbarNavAltMarkup');
+  if (navbarCollapse && typeof bootstrap !== 'undefined') {
+    navbarCollapse.querySelectorAll('a:not(.dropdown-toggle)').forEach(link => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth < 1280 && navbarCollapse.classList.contains('show')) {
+          const bsCollapse = bootstrap.Collapse.getInstance(navbarCollapse) || new bootstrap.Collapse(navbarCollapse, { toggle: false });
+          bsCollapse.hide();
+        }
+      });
+    });
+  }
 })()

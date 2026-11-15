@@ -1,21 +1,16 @@
 const Listing = require("../models/listings.js");
 const Booking = require("../models/booking.js");
+const { buildStandardSearchFilter } = require("../utils/aiSearch.js");
 
 module.exports.index = async (req, res) => {
     const { category, search } = req.query;
-    let filter = {};
-    if (category && category !== 'all') {
-        filter.category = category;
-    }
-    if (search && search.trim() !== "") {
-        // Case-insensitive search on title or location
-        filter.$or = [
-            { title: { $regex: search, $options: 'i' } },
-            { location: { $regex: search, $options: 'i' } }
-        ];
-    }
+    const filter = buildStandardSearchFilter(search, category);
     const allListings = await Listing.find(filter);
-    res.render("./listings/index.ejs", { allListings, selectedCategory: category || 'all' });
+    res.render("./listings/index.ejs", {
+        allListings,
+        selectedCategory: category || 'all',
+        searchQuery: typeof search === 'string' ? search.trim() : ''
+    });
 };
 
 module.exports.renderNewForm = (req, res) => {
@@ -27,13 +22,24 @@ module.exports.createListing = async (req, res) => {
         req.flash("error", "You must be logged in to create a listing.");
         return res.redirect("/login");
     }
-    const listing = new Listing(req.body.listing);
+    const listingData = { ...req.body.listing };
+    // Do not trust client-submitted image field
+    delete listingData.image;
+
+    if (listingData.tags) {
+        const raw = Array.isArray(listingData.tags) ? listingData.tags : [listingData.tags];
+        listingData.tags = raw.map(t => String(t).trim().toLowerCase()).filter(t => Listing.ALLOWED_TAGS.includes(t));
+    } else {
+        listingData.tags = [];
+    }
+    const listing = new Listing(listingData);
     listing.owner = req.user._id;
     if (req.file) {
-        listing.image = {
-            url: req.file.path,
-            filename: req.file.filename
-        };
+        const url = req.file.secure_url || req.file.url || req.file.path;
+        const filename = req.file.public_id || req.file.filename || "listingimage";
+        if (url) {
+            listing.image = { url, filename };
+        }
     }
     await listing.save();
     req.flash("success", "New Listing Created");
@@ -68,13 +74,29 @@ module.exports.renderEditForm = async (req, res) => {
 
 module.exports.updateListing = async (req, res) => {
     let { id } = req.params;
-    let listing = await Listing.findByIdAndUpdate(id, req.body.listing);
-    if (typeof req.file !== "undefined") {
-        let imageUrl = req.file.path;
-        let fileName = req.file.filename;
-        listing.image.url = imageUrl;
-        listing.image.filename = fileName;
-        await listing.save();
+    const updateData = { ...req.body.listing };
+    // Do not overwrite image via untrusted client body
+    delete updateData.image;
+
+    if (updateData.tags !== undefined) {
+        const raw = Array.isArray(updateData.tags) ? updateData.tags : (updateData.tags ? [updateData.tags] : []);
+        updateData.tags = raw.map(t => String(t).trim().toLowerCase()).filter(t => Listing.ALLOWED_TAGS.includes(t));
+    }
+    let listing = await Listing.findByIdAndUpdate(id, updateData, { new: true, runValidators: true });
+    if (!listing) {
+        req.flash("error", "Listing you trying to edit does not exists");
+        return res.redirect("/listings");
+    }
+    if (typeof req.file !== "undefined" && req.file) {
+        const imageUrl = req.file.secure_url || req.file.url || req.file.path;
+        const fileName = req.file.public_id || req.file.filename || "listingimage";
+        if (imageUrl) {
+            listing.image = {
+                url: imageUrl,
+                filename: fileName
+            };
+            await listing.save();
+        }
     }
     req.flash("success", "Listing Updated");
     res.redirect(`/listings/${id}`);

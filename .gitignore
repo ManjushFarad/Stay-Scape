@@ -7,8 +7,14 @@
 # Dependencies
 /node_modules/
 
-# Database backups
+# Local backups
 /backups/
+
+# Local scripts 
+/scripts/
+
+# Temporary testing files
+/scratch/
 
 # Logs
 *.log
@@ -19,3 +25,5 @@ npm-debug.log*
 Thumbs.db
 .vscode/
 .idea/
+
+/tests/live-results.json

@@ -9,6 +9,10 @@ const mongoose = require('mongoose');
 const { isOwner, isReviewAuthor } = require('../middleware.js');
 const Listing = require('../models/listings.js');
 const Review = require('../models/review.js');
+const { runAiSearchTests } = require('./ai-search.test.js');
+const { runCategoryTagsTests } = require('./category-tags-compatibility.test.js');
+const { runImageUploadTests } = require('./listing-image-upload.test.js');
+const { runComprehensiveAiSearchTests } = require('./ai-search-comprehensive.test.js');
 
 console.log("=== RUNNING STAY-SCAPE VERIFICATION TESTS ===\n");
 
@@ -300,6 +304,26 @@ async function run() {
         const canBook = Boolean(listing.owner);
         assert.strictEqual(canBook, false);
     });
+
+    // ----------------------------------------------------
+    // Section 5-9: AI Search Verification Suite
+    // ----------------------------------------------------
+    await runAiSearchTests(it, itAsync);
+
+    // ----------------------------------------------------
+    // Section 15: Categories, Tags & AI Compatibility Suite
+    // ----------------------------------------------------
+    await runCategoryTagsTests(it, itAsync);
+
+    // ----------------------------------------------------
+    // Section 16: Image Upload & Persistence Suite
+    // ----------------------------------------------------
+    await runImageUploadTests(it, itAsync);
+
+    // ----------------------------------------------------
+    // Section 17: Comprehensive AI Natural Language Search Suite
+    // ----------------------------------------------------
+    await runComprehensiveAiSearchTests(it, itAsync);
 
     // ----------------------------------------------------
     // Test Summary

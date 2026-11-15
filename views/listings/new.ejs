@@ -1,77 +1,110 @@
 <% layout('layouts/boilerplate') %>
-<body>
-    <div class="row">
-        <div class="col-8 offset-2">
-            <h3 class="mt-3 mb-3">Add New Listing</h3>
 
-            <form method="post" action="/listings" class="needs-validation" novalidate enctype="multipart/form-data">
-                
-                <!-- Title -->
-                <div class="mb-3">
-                    <label for="title" class="form-label">Title</label>
-                    <input type="text" name="listing[title]" class="form-control" placeholder="Enter Listing Title" required>
-                    <div class="valid-feedback">Looks good!</div>
-                </div>
+    <body>
+        <div class="row">
+            <div class="col-12 col-md-8 offset-md-2">
+                <h3 class="mt-3 mb-3">Add New Listing</h3>
 
-                <!-- Description -->
-                <div class="mb-3">
-                    <label for="description" class="form-label">Description</label>
-                    <textarea name="listing[description]" rows="5" class="form-control" required></textarea>
-                    <div class="valid-feedback">Looks Proper Description</div>
-                </div>
+                <form method="post" action="/listings" class="needs-validation" novalidate
+                    enctype="multipart/form-data">
 
-    
-                 <!-- Image -->
-                <div class="mb-3">
-                    <label for="image" class="form-label">Upload Image</label>
-                    <input type="file" name="listing[image]" class="form-control"required>
-                </div>
-
-                <!-- Price + Location -->
-                <div class="row">
-                    <div class="mb-3 col-md-4">
-                        <label for="price" class="form-label">Add Price</label>
-                        <input type="number" name="listing[price]" class="form-control" placeholder="Price" required>
-                        <div class="invalid-feedback">Please enter a valid price</div>
+                    <!-- Title -->
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Title</label>
+                        <input type="text" name="listing[title]" class="form-control" placeholder="Enter Listing Title"
+                            required>
+                        <div class="valid-feedback">Looks good!</div>
                     </div>
 
-                    <div class="mb-3 col-md-8">
-                        <label for="location" class="form-label">Add Location</label>
-                        <input type="text" name="listing[location]" class="form-control" placeholder="Location" required>
-                        <div class="invalid-feedback">Please enter a valid location</div>
+                    <!-- Description -->
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea name="listing[description]" rows="5" class="form-control" required></textarea>
+                        <div class="valid-feedback">Looks Proper Description</div>
                     </div>
-                </div>
 
-                <!-- Country -->
-                <div class="mb-3">
-                    <label for="country" class="form-label">Add Country</label>
-                    <input type="text" name="listing[country]" class="form-control" placeholder="Country" required>
-                    <div class="invalid-feedback">Please enter a valid country</div>
-                </div>
 
-                <!-- Category -->
-                <div class="mb-3">
-                    <label for="category" class="form-label">Select Category</label>
-                    <select name="listing[category]" class="form-control" required>
-                        <option value="" disabled selected>Choose a category</option>
-                        <option value="Trending">Trending</option>
-                        <option value="Rooms">Rooms</option>
-                        <option value="Iconic Cities">Iconic Cities</option>
-                        <option value="Farms">Farms</option>
-                        <option value="Camping">Camping</option>
-                        <option value="Castles">Castles</option>
-                        <option value="Arctic">Arctic</option>
-                        <option value="Beach Houses">Beach Houses</option>
-                        <option value="Villas">Villas</option>
-                        <option value="Cottages">Cottages</option>
-                        <option value="Luxury">Luxury</option>
-                    </select>
-                    <div class="invalid-feedback">Please select a category</div>
-                </div>
+                    <!-- Image -->
+                    <div class="mb-3">
+                        <label for="image" class="form-label">Upload Image</label>
+                        <input type="file" name="listing[image]" class="form-control" required>
+                    </div>
 
-                <button class="btn btn-dark mb-3 add-btn">Add Listing</button>
-            </form>
+                    <!-- Price + Location -->
+                    <div class="row">
+                        <div class="mb-3 col-md-4">
+                            <label for="price" class="form-label">Add Price</label>
+                            <input type="number" name="listing[price]" class="form-control" placeholder="Price"
+                                required>
+                            <div class="invalid-feedback">Please enter a valid price</div>
+                        </div>
+
+                        <div class="mb-3 col-md-8">
+                            <label for="location" class="form-label">Add Location</label>
+                            <input type="text" name="listing[location]" class="form-control" placeholder="Location"
+                                required>
+                            <div class="invalid-feedback">Please enter a valid location</div>
+                        </div>
+                    </div>
+
+                    <!-- Country -->
+                    <div class="mb-3">
+                        <label for="country" class="form-label">Add Country</label>
+                        <input type="text" name="listing[country]" class="form-control" placeholder="Country" required>
+                        <div class="invalid-feedback">Please enter a valid country</div>
+                    </div>
+
+                    <!-- Category -->
+                    <div class="mb-3">
+                        <label for="category" class="form-label">Select Category</label>
+                        <select name="listing[category]" class="form-control" required>
+                            <option value="" disabled selected>Choose a category</option>
+                            <optgroup label="Property Types">
+                                <option value="Rooms">Rooms</option>
+                                <option value="Villas">Villas</option>
+                                <option value="Cottages">Cottages</option>
+                                <option value="Beach Houses">Beach Houses</option>
+                                <option value="Apartments">Apartments</option>
+                                <option value="Farms">Farms</option>
+                                <option value="Castles">Castles</option>
+                                <option value="Camping">Camping</option>
+                            </optgroup>
+                            <optgroup label="Curated / Special">
+                                <option value="Trending">Trending</option>
+                                <option value="Iconic Cities">Iconic Cities</option>
+                                <option value="Arctic">Arctic</option>
+                                <option value="Luxury">Luxury</option>
+                            </optgroup>
+                        </select>
+                        <div class="invalid-feedback">Please select a category</div>
+                    </div>
+
+                    <!-- Structured Descriptive Tags -->
+                    <div class="mb-3">
+                        <label class="form-label d-block">Descriptive Features / Tags (optional)</label>
+                        <div class="d-flex flex-wrap gap-2">
+                            <% const availableTags=['beach', 'mountain' , 'nature' , 'peaceful' , 'romantic'
+                                , 'countryside' , 'lake' , 'luxury' , 'trending' , 'city' , 'ski' , 'historic'
+                                , 'family-friendly' ]; %>
+                                <% for (let tag of availableTags) { %>
+                                    <div class="form-check form-check-inline m-0">
+                                        <input class="btn-check" type="checkbox" name="listing[tags]"
+                                            id="tag-<%= tag %>" value="<%= tag %>" autocomplete="off">
+                                        <label class="btn btn-sm btn-outline-secondary rounded-pill"
+                                            for="tag-<%= tag %>">
+                                            <%= tag %>
+                                        </label>
+                                    </div>
+                                    <% } %>
+                        </div>
+                        <div class="form-text">Select descriptive qualities to help travelers and AI Search discover
+                            your stay.</div>
+                    </div>
+
+                    <button class="btn btn-dark mb-3 add-btn">Add Listing</button>
+                </form>
+            </div>
         </div>
-    </div>
-</body>
-</html>
+    </body>
+
+    </html>

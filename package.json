@@ -10,10 +10,11 @@
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
-    "test": "node tests/verify-fixes.js",
+    "test": "node tests/verify-fixes.js && node tests/test-seed-dataset.js",
     "start": "nodemon app.js"
   },
   "dependencies": {
+    "@google/genai": "^2.31.0",
     "cloudinary": "^2.11.0",
     "connect-flash": "^0.1.1",
     "connect-mongo": "^6.0.0",

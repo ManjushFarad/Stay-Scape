@@ -1,5 +1,5 @@
 if (process.env.NODE_ENV !== "production") {
-    require('dotenv').config();
+    require('dotenv').config({ quiet: true });
 }
 // console.log(process.env.SECRET);
 
@@ -32,6 +32,7 @@ const usersRouter = require("./routes/user.js");
 const wishlistRouter = require("./routes/wishlist.js");
 const bookingRouter = require("./routes/booking.js");
 const adminRouter = require("./routes/admin.js");
+const aiRouter = require("./routes/ai.js");
 
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
@@ -101,6 +102,7 @@ app.get("/", (req, res) => {
 });
 
 app.use("/listings", listingsRouter);
+app.use("/ai", aiRouter);
 
 app.use("/listings/:id/reviews", reviewsRouter);
 app.use("/", usersRouter);

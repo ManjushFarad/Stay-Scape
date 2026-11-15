@@ -23,7 +23,7 @@
                         <td>
                             <% if (booking.listing) { %>
                                 <div class="d-flex align-items-center">
-                                    <img src="<%= booking.listing.image.url %>" class="rounded-3 shadow-sm me-3" style="width: 40px; height: 40px; object-fit: cover;">
+                                    <img src="<%= (booking.listing.image && booking.listing.image.url) ? booking.listing.image.url : 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=800&q=60' %>" class="rounded-3 shadow-sm me-3" style="width: 40px; height: 40px; object-fit: cover;">
                                     <a href="/listings/<%= booking.listing._id %>" class="text-dark text-decoration-none fw-bold text-truncate d-inline-block" style="max-width: 150px;"><%= booking.listing.title %></a>
                                 </div>
                             <% } else { %>

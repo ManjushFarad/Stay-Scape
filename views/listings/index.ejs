@@ -6,130 +6,381 @@
         <button>Add new Listing</button>
     </form> -->
 
-    <div class="filters">
-        <div class="filter" data-category="all">
-            <div><i class="fa-solid fa-star"></i></div>
-            <p>All</p>
+        <div class="filters">
+            <div class="filter" data-category="all">
+                <div><i class="fa-solid fa-star"></i></div>
+                <p>All</p>
+            </div>
+
+            <div class="filter" data-category="Trending">
+                <div><i class="fa-solid fa-fire"></i></div>
+                <p>Trending</p>
+            </div>
+
+            <div class="filter" data-category="Rooms">
+                <div><i class="fa-solid fa-bed"></i></div>
+                <p>Rooms</p>
+            </div>
+
+            <div class="filter" data-category="Villas">
+                <div><i class="fa-solid fa-house-tsunami"></i></div>
+                <p>Villas</p>
+            </div>
+
+            <div class="filter" data-category="Cottages">
+                <div><i class="fa-solid fa-house-chimney"></i></div>
+                <p>Cottages</p>
+            </div>
+
+            <div class="filter" data-category="Beach Houses">
+                <div><i class="fa-solid fa-umbrella-beach"></i></div>
+                <p>Beach Houses</p>
+            </div>
+
+            <div class="filter" data-category="Apartments">
+                <div><i class="fa-solid fa-building"></i></div>
+                <p>Apartments</p>
+            </div>
+
+            <div class="filter" data-category="Farms">
+                <div><i class="fa-solid fa-cow"></i></div>
+                <p>Farms</p>
+            </div>
+
+            <div class="filter" data-category="Castles">
+                <div><i class="fa-brands fa-fort-awesome"></i></div>
+                <p>Castles</p>
+            </div>
+
+            <div class="filter" data-category="Camping">
+                <div><i class="fa-solid fa-campground"></i></div>
+                <p>Camping</p>
+            </div>
+
+            <div class="filter" data-category="Iconic Cities">
+                <div><i class="fa-solid fa-mountain-city"></i></div>
+                <p>Iconic Cities</p>
+            </div>
+
+            <div class="filter" data-category="Arctic">
+                <div><i class="fa-solid fa-snowflake"></i></div>
+                <p>Arctic</p>
+            </div>
+
+            <div class="filter" data-category="Luxury">
+                <div><i class="fa-solid fa-crown"></i></div>
+                <p>Luxury</p>
+            </div>
+
         </div>
 
-        <div class="filter" data-category="Trending">
-            <div><i class="fa-solid fa-fire"></i></div>
-            <p>Trending</p>
-        </div>
-
-        <div class="filter" data-category="Rooms">
-            <div><i class="fa-solid fa-bed"></i></div>
-            <p>Rooms</p>
-        </div>
-
-        <div class="filter" data-category="Iconic Cities">
-            <div><i class="fa-solid fa-mountain"></i></div>
-            <p>Iconic Cities</p>
-        </div>
-
-        <div class="filter" data-category="Farms">
-            <div><i class="fa-solid fa-cow"></i></div>
-            <p>Farms</p>
-        </div>
-
-        <div class="filter" data-category="Camping">
-            <div><i class="fa-solid fa-campground"></i></div>
-            <p>Camping</p>
-        </div>
-
-        <div class="filter" data-category="Castles">
-            <div><i class="fa-brands fa-fort-awesome"></i></div>
-            <p>Castles</p>
-        </div>
-
-        <div class="filter" data-category="Arctic">
-            <div><i class="fa-solid fa-snowflake"></i></div>
-            <p>Arctic</p>
-        </div>
-
-        <div class="filter" data-category="Beach Houses">
-            <div><i class="fa-solid fa-umbrella-beach"></i></div>
-            <p>Beach Houses</p>
-        </div>
-
-        <div class="filter" data-category="Villas">
-            <div><i class="fa-solid fa-house-tsunami"></i></div>
-            <p>Villas</p>
-        </div>
-
-        <div class="filter" data-category="Cottages">
-            <div><i class="fa-solid fa-house-chimney"></i></div>
-            <p>Cottages</p>
-        </div>
-
-        <div class="filter" data-category="Luxury">
-            <div><i class="fa-solid fa-crown"></i></div>
-            <p>Luxury</p>
-        </div>
-
-        <div class="tax-toggle ms-auto">
-            <div>
-                <div class="form-check-reverse form-switch">
-                <input class="form-check-input" type="checkbox" role="switch" id="switchCheckDefault">
-                <label class="form-check-label" for="switchCheckDefault">Display total after taxes </label>
-</div>
+        <% if (typeof aiError !=='undefined' && aiError) { %>
+            <div class="alert alert-warning border shadow-sm rounded-4 p-3 mb-4">
+                <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                    <div>
+                        <h6 class="fw-bold mb-1 text-danger">
+                            <i class="fa-solid fa-triangle-exclamation me-2"></i>AI Search Notice
+                        </h6>
+                        <% if (typeof aiSearchQuery !=='undefined' && aiSearchQuery) { %>
+                            <div class="small text-muted mb-1">Search: "<strong>
+                                    <%= aiSearchQuery %>
+                                </strong>"</div>
+                            <% } %>
+                                <p class="mb-3 text-dark small">
+                                    <%= aiError %>
+                                </p>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <button type="button" class="btn btn-sm btn-outline-danger rounded-pill px-3"
+                                        data-bs-toggle="modal" data-bs-target="#aiSearchModal">
+                                        <i class="fa-solid fa-rotate-right me-1"></i> Retry AI Search
+                                    </button>
+                                    <a href="/listings?search=<%= encodeURIComponent(aiSearchQuery || '') %>"
+                                        class="btn btn-sm btn-outline-secondary rounded-pill px-3">
+                                        <i class="fa-solid fa-magnifying-glass me-1"></i> Switch to Standard Search
+                                    </a>
+                                    <a href="/listings" class="btn btn-sm btn-light border rounded-pill px-3">
+                                        View All Listings
+                                    </a>
+                                </div>
+                    </div>
+                </div>
+            </div>
+            <% } else if (typeof aiSearchQuery !=='undefined' && aiSearchQuery) { %>
+                <div class="alert alert-light border shadow-sm rounded-4 p-3 mb-4">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <div>
+                            <div class="fw-bold mb-1">
+                                <i class="fa-solid fa-wand-magic-sparkles text-danger me-2"></i>AI Search: "<%=
+                                    aiSearchQuery %>"
+                            </div>
+                            <% if (typeof aiSummary !=='undefined' && aiSummary) { %>
+                                <div class="small text-muted mb-2"><i class="fa-regular fa-comment-dots me-1"></i>
+                                    <%= aiSummary %>
+                                </div>
+                                <% } %>
+                                    <% if (typeof aiCriteria !=='undefined' && aiCriteria) { %>
+                                        <div class="small text-muted d-flex flex-wrap gap-1 align-items-center">
+                                            <span class="me-1">Filters:</span>
+                                            <% if (aiCriteria.category) { %><span
+                                                    class="badge bg-secondary-subtle text-secondary-emphasis border"><i
+                                                        class="fa-solid fa-tag me-1"></i>
+                                                    <%= aiCriteria.category %>
+                                                </span>
+                                                <% } %>
+                                                    <% if (aiCriteria.destination && aiCriteria.destination.city) { %>
+                                                        <span
+                                                            class="badge bg-secondary-subtle text-secondary-emphasis border"><i
+                                                                class="fa-solid fa-location-dot me-1"></i>
+                                                            <%= aiCriteria.destination.city %>
+                                                        </span>
+                                                        <% } else if (aiCriteria.location) { %><span
+                                                                class="badge bg-secondary-subtle text-secondary-emphasis border"><i
+                                                                    class="fa-solid fa-location-dot me-1"></i>
+                                                                <%= aiCriteria.location %>
+                                                            </span>
+                                                            <% } %>
+                                                                <% if (aiCriteria.destination &&
+                                                                    aiCriteria.destination.country) { %><span
+                                                                        class="badge bg-secondary-subtle text-secondary-emphasis border"><i
+                                                                            class="fa-solid fa-globe me-1"></i>
+                                                                        <%= aiCriteria.destination.country %>
+                                                                    </span>
+                                                                    <% } else if (aiCriteria.country) { %><span
+                                                                            class="badge bg-secondary-subtle text-secondary-emphasis border"><i
+                                                                                class="fa-solid fa-globe me-1"></i>
+                                                                            <%= aiCriteria.country %>
+                                                                        </span>
+                                                                        <% } %>
+                                                                            <% if (aiCriteria.budget &&
+                                                                                aiCriteria.budget.maxPrice) { %><span
+                                                                                    class="badge bg-secondary-subtle text-secondary-emphasis border">&#8804;
+                                                                                    &#8377;<%=
+                                                                                        aiCriteria.budget.maxPrice.toLocaleString('en-IN')
+                                                                                        %></span>
+                                                                                <% } else if (aiCriteria.maxPrice) { %>
+                                                                                    <span
+                                                                                        class="badge bg-secondary-subtle text-secondary-emphasis border">&#8804;
+                                                                                        &#8377;<%=
+                                                                                            aiCriteria.maxPrice.toLocaleString('en-IN')
+                                                                                            %></span>
+                                                                                    <% } %>
+                                                                                        <% if (aiCriteria.budget &&
+                                                                                            aiCriteria.budget.minPrice)
+                                                                                            { %><span
+                                                                                                class="badge bg-secondary-subtle text-secondary-emphasis border">&#8805;
+                                                                                                &#8377;<%=
+                                                                                                    aiCriteria.budget.minPrice.toLocaleString('en-IN')
+                                                                                                    %></span>
+                                                                                            <% } else if
+                                                                                                (aiCriteria.minPrice) {
+                                                                                                %><span
+                                                                                                    class="badge bg-secondary-subtle text-secondary-emphasis border">&#8805;
+                                                                                                    &#8377;<%=
+                                                                                                        aiCriteria.minPrice.toLocaleString('en-IN')
+                                                                                                        %></span>
+                                                                                                <% } %>
+                                                                                                    <% if
+                                                                                                        (aiCriteria.budget
+                                                                                                        &&
+                                                                                                        aiCriteria.budget.preferAffordable)
+                                                                                                        { %><span
+                                                                                                            class="badge bg-success-subtle text-success-emphasis border"><i
+                                                                                                                class="fa-solid fa-coins me-1"></i>Affordable
+                                                                                                            /
+                                                                                                            Budget</span>
+                                                                                                        <% } %>
+                                                                                                            <% if
+                                                                                                                (aiCriteria.themes
+                                                                                                                &&
+                                                                                                                aiCriteria.themes.length>
+                                                                                                                0) { %>
+                                                                                                                <% for
+                                                                                                                    (let
+                                                                                                                    theme
+                                                                                                                    of
+                                                                                                                    aiCriteria.themes.slice(0,
+                                                                                                                    3))
+                                                                                                                    { %>
+                                                                                                                    <span
+                                                                                                                        class="badge bg-info-subtle text-info-emphasis border">
+                                                                                                                        <%= theme
+                                                                                                                            %>
+                                                                                                                    </span>
+                                                                                                                    <% }
+                                                                                                                        %>
+                                                                                                                        <% }
+                                                                                                                            %>
+                                        </div>
+                                        <% } %>
+                                            <% if (typeof unsupportedPreferences !=='undefined' &&
+                                                unsupportedPreferences.length> 0) { %>
+                                                <div class="small text-muted mt-2">
+                                                    <i class="fa-solid fa-circle-info text-primary me-1"></i><span
+                                                        class="fst-italic">Note: Specific preferences (<%=
+                                                            unsupportedPreferences.join(', ') %>) are matched via property descriptions where available.</span>
+                        </div>
+                    <% } %>
+                </div>
+                <a href="/listings" class="btn btn-sm btn-outline-dark rounded-pill px-3">Clear</a>
             </div>
         </div>
-    </div>
-        <div class="row row-cols-lg-3 row-cols-md-2 row-cols-sm-1">
-            <% for(listing of allListings){ %>
-                <a href="/listings/<%= listing._id %>" class="listing-link">
-                    <div class="card col">
-                        <div class="card-img-overlay"></div>
-                        <span class="wishlist-toggle position-absolute top-0 end-0 m-3 z-3" data-id="<%= listing._id %>">
-                            <% if(currentUser && currentUser.wishlist && currentUser.wishlist.includes(listing._id)) { %>
-                                <i class="fa-solid fa-heart text-danger fs-3 wishlist-heart"></i>
-                            <% } else { %>
-                                <i class="fa-regular fa-heart text-white fs-3 wishlist-heart"></i>
-                            <% } %>
-                        </span>
-                        <img src="<%= listing.image.url %>" class="card-img-top" alt="Listing Image" style="height: 20rem;">
-                        <div class="card-body">
-                            <p class="card-text"><b>
-                                    <%= listing.title %>
-                            </b>
-                            <p>&#8377;<%= listing.price.toLocaleString("en-IN") %> /night
-                                <br>
-                            <i class="tax-switch">+18% GST</i>
-                            </p>
-                            
-                            </p>
-                        </div>
-                    </div>
-                </a>
-            <% } %>
-        </div>
+    <% } %>
 
-    <script>
-        document.querySelectorAll('.filter').forEach(filter => {
-            filter.addEventListener('click', function() {
-                const category = this.getAttribute('data-category');
-                if (category === 'all') {
-                    window.location.href = '/listings';
-                } else {
-                    window.location.href = `/listings?category=${encodeURIComponent(category)}`;
-                }
-            });
-        });
-    </script>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-md-2 row-cols-lg-3">
+            <% if (allListings.length === 0 && (typeof aiError === 'undefined' || !aiError)) { %>
+                                                            <div class="col-12 text-center py-5">
+                                                                <% if (typeof aiNotice !=='undefined' && aiNotice) { %>
+                                                                    <div class="card border-0 bg-light p-4 mx-auto rounded-4 shadow-sm"
+                                                                        style="max-width: 650px;">
+                                                                        <i
+                                                                            class="fa-solid fa-compass-drafting fs-1 text-danger mb-3 d-block"></i>
+                                                                        <h5 class="fw-bold mb-2">
+                                                                            <%= aiNotice.message %>
+                                                                        </h5>
+                                                                        <p class="text-muted mb-3">
+                                                                            <%= aiNotice.suggestion %>
+                                                                        </p>
+                                                                        <div
+                                                                            class="d-flex justify-content-center flex-wrap gap-2">
+                                                                            <button type="button"
+                                                                                class="btn btn-sm btn-outline-danger rounded-pill px-3"
+                                                                                data-bs-toggle="modal"
+                                                                                data-bs-target="#aiSearchModal">
+                                                                                <i
+                                                                                    class="fa-solid fa-rotate-right me-1"></i>
+                                                                                Try Another Search
+                                                                            </button>
+                                                                            <a href="/listings"
+                                                                                class="btn btn-sm btn-light border rounded-pill px-3">
+                                                                                View All Listings
+                                                                            </a>
+                                                                        </div>
+                                                                    </div>
+                                                                    <% } else { %>
+                                                                        <i
+                                                                            class="fa-solid fa-compass fs-1 text-muted mb-3 d-block"></i>
+                                                                        <h5>No listings found</h5>
+                                                                        <p class="text-muted">No destinations matched the current search criteria.</p>
 
-    <script>
-        let toggle = document.querySelector('.tax-toggle input');
-        toggle.addEventListener('click', ()=>{
-            let taxInfo = document.querySelectorAll('.tax-switch');
-            for(info of taxInfo){
-                if(info.style.display === "inline"){
-                    info.style.display = "none";
-                } else{
-                info.style.display = "inline";
-                }
-            }
-        })
-    </script>
+                                                                        <a href="/listings"
+                                                                            class="btn btn-outline-danger btn-sm rounded-pill px-3 mt-1">View
+                                                                            all listings</a>
+                                                                        <% } %>
+                                                            </div>
+                                                            <% } %>
+                                                                <% for(listing of allListings){ %>
+                                                                    <a href="/listings/<%= listing._id %>"
+                                                                        class="listing-link col">
+                                                                        <div class="card">
+                                                                            <div class="card-img-overlay"></div>
+                                                                            <% if (typeof listing._isAlternative
+                                                                                !=='undefined' &&
+                                                                                listing._isAlternative) { %>
+                                                                                <span
+                                                                                    class="badge bg-warning text-dark position-absolute top-0 start-0 m-3 z-3 shadow-sm"
+                                                                                    style="font-size: 0.75rem;">
+                                                                                    <i
+                                                                                        class="fa-solid fa-lightbulb me-1"></i>Alternative
+                                                                                </span>
+                                                                                <% } %>
+                                                                                    <span
+                                                                                        class="wishlist-toggle position-absolute top-0 end-0 m-3 z-3"
+                                                                                        data-id="<%= listing._id %>">
+                                                                                        <% if(currentUser &&
+                                                                                            currentUser.wishlist &&
+                                                                                            currentUser.wishlist.includes(listing._id))
+                                                                                            { %>
+                                                                                            <i
+                                                                                                class="fa-solid fa-heart text-danger fs-3 wishlist-heart"></i>
+                                                                                            <% } else { %>
+                                                                                                <i
+                                                                                                    class="fa-regular fa-heart text-white fs-3 wishlist-heart"></i>
+                                                                                                <% } %>
+                                                                                    </span>
+                                                                                    <img src="<%= (listing.image && listing.image.url) ? listing.image.url : 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=800&q=60' %>"
+                                                                                        class="card-img-top"
+                                                                                        alt="Listing Image"
+                                                                                        style="height: 20rem;">
+                                                                                    <div class="card-body">
+                                                                                        <p class="card-text"><b>
+                                                                                                <%= listing.title %>
+                                                                                            </b>
+                                                                                            <% if (typeof
+                                                                                                listing._matchReason
+                                                                                                !=='undefined' &&
+                                                                                                listing._matchReason) {
+                                                                                                %>
+                                                                                                <% if (typeof
+                                                                                                    listing._isAlternative
+                                                                                                    !=='undefined' &&
+                                                                                                    listing._isAlternative)
+                                                                                                    { %>
+                                                                                                    <br><small
+                                                                                                        class="text-warning-emphasis"><i
+                                                                                                            class="fa-solid fa-lightbulb me-1 text-warning"></i>
+                                                                                                        <%= listing._matchReason
+                                                                                                            %>
+                                                                                                    </small>
+                                                                                                    <% } else { %>
+                                                                                                        <br><small
+                                                                                                            class="text-success"><i
+                                                                                                                class="fa-solid fa-circle-check me-1"></i>
+                                                                                                            <%= listing._matchReason
+                                                                                                                %>
+                                                                                                        </small>
+                                                                                                        <% } %>
+                                                                                                            <% } %>
+                                                                                                                <% if
+                                                                                                                    (Array.isArray(listing.tags)
+                                                                                                                    &&
+                                                                                                                    listing.tags.length>
+                                                                                                                    0) {
+                                                                                                                    %>
+                                                                                                                    <br><span
+                                                                                                                        class="d-inline-flex flex-wrap gap-1 mt-1">
+                                                                                                                        <% for
+                                                                                                                            (let
+                                                                                                                            t
+                                                                                                                            of
+                                                                                                                            listing.tags.slice(0,
+                                                                                                                            3))
+                                                                                                                            {
+                                                                                                                            %>
+                                                                                                                            <span
+                                                                                                                                class="badge bg-light text-dark border"
+                                                                                                                                style="font-size: 0.65rem;">
+                                                                                                                                <%= t
+                                                                                                                                    %>
+                                                                                                                            </span>
+                                                                                                                            <% }
+                                                                                                                                %>
+                                                                                                                    </span>
+                                                                                                                    <% }
+                                                                                                                        %>
+                                                                                                                        <p>&#8377;
+                                                                                                                            <%= listing.price.toLocaleString("en-IN")
+                                                                                                                                %>
+                                                                                                                                /night
+                                                                                                                        </p>
+
+                                                                                        </p>
+                                                                                    </div>
+                                                                        </div>
+                                                                    </a>
+                                                                    <% } %>
+                                                </div>
+
+                                                <script>
+                                                    document.querySelectorAll('.filter').forEach(filter => {
+                                                        filter.addEventListener('click', function () {
+                                                            const category = this.getAttribute('data-category');
+                                                            if (category === 'all') {
+                                                                window.location.href = '/listings';
+                                                            } else {
+                                                                window.location.href = `/listings?category=${encodeURIComponent(category)}`;
+                                                            }
+                                                        });
+                                                    });
+                                                </script>
 
     </body>

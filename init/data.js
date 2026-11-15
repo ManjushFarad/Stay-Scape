@@ -10,7 +10,8 @@ const sampleListings = [
     price: 1500,
     location: "Malibu",
     country: "United States",
-    category: "Rooms"
+    category: "Cottages",
+    tags: ["beach", "peaceful", "romantic"]
   },
   {
     title: "Modern Loft in Downtown",
@@ -23,7 +24,8 @@ const sampleListings = [
     price: 1200,
     location: "New York City",
     country: "United States",
-    category: "Iconic Cities"
+    category: "Apartments",
+    tags: ["city"]
   },
   {
     title: "Mountain Retreat",
@@ -36,7 +38,8 @@ const sampleListings = [
     price: 1000,
     location: "Aspen",
     country: "United States",
-    category: "Camping"
+    category: "Cottages",
+    tags: ["mountain", "nature", "peaceful"]
   },
   {
     title: "Historic Villa in Tuscany",
@@ -49,7 +52,8 @@ const sampleListings = [
     price: 2500,
     location: "Florence",
     country: "Italy",
-    category: "Castles"
+    category: "Villas",
+    tags: ["historic", "countryside", "romantic"]
   },
   {
     title: "Secluded Treehouse Getaway",
@@ -62,7 +66,8 @@ const sampleListings = [
     price: 800,
     location: "Portland",
     country: "United States",
-    category: "Camping"
+    category: "Camping",
+    tags: ["nature", "peaceful"]
   },
   {
     title: "Beachfront Paradise",
@@ -75,7 +80,8 @@ const sampleListings = [
     price: 2000,
     location: "Cancun",
     country: "Mexico",
-    category: "Rooms"
+    category: "Beach Houses",
+    tags: ["beach", "peaceful"]
   },
   {
     title: "Rustic Cabin by the Lake",
@@ -88,7 +94,8 @@ const sampleListings = [
     price: 900,
     location: "Lake Tahoe",
     country: "United States",
-    category: "Camping"
+    category: "Cottages",
+    tags: ["lake", "nature", "peaceful"]
   },
   {
     title: "Luxury Penthouse with City Views",
@@ -101,7 +108,8 @@ const sampleListings = [
     price: 3500,
     location: "Los Angeles",
     country: "United States",
-    category: "Rooms"
+    category: "Apartments",
+    tags: ["luxury", "city", "scenic"]
   },
   {
     title: "Ski-In/Ski-Out Chalet",
@@ -114,7 +122,8 @@ const sampleListings = [
     price: 3000,
     location: "Verbier",
     country: "Switzerland",
-    category: "Arctic"
+    category: "Cottages",
+    tags: ["ski", "mountain", "luxury"]
   },
   {
     title: "Safari Lodge in the Serengeti",
@@ -127,7 +136,8 @@ const sampleListings = [
     price: 4000,
     location: "Serengeti National Park",
     country: "Tanzania",
-    category: "Farms"
+    category: "Farms",
+    tags: ["nature", "countryside"]
   },
   {
     title: "Private Island Retreat",
@@ -140,7 +150,8 @@ const sampleListings = [
     price: 10000,
     location: "Fiji",
     country: "Fiji",
-    category: "Trending"
+    category: "Villas",
+    tags: ["beach", "luxury", "romantic"]
   },
   {
     title: "Charming Cottage in the Cotswolds",
@@ -153,7 +164,8 @@ const sampleListings = [
     price: 1200,
     location: "Cotswolds",
     country: "United Kingdom",
-    category: "Rooms"
+    category: "Cottages",
+    tags: ["countryside", "peaceful", "romantic"]
   },
   {
     title: "Historic Brownstone in Boston",
@@ -166,7 +178,8 @@ const sampleListings = [
     price: 2200,
     location: "Boston",
     country: "United States",
-    category: "Iconic Cities"
+    category: "Apartments",
+    tags: ["historic", "city"]
   },
   {
     title: "Beachfront Bungalow in Bali",
@@ -179,7 +192,8 @@ const sampleListings = [
     price: 1800,
     location: "Bali",
     country: "Indonesia",
-    category: "Rooms"
+    category: "Beach Houses",
+    tags: ["beach", "romantic"]
   },
   {
     title: "Luxury Villa in the Maldives",
@@ -192,7 +206,8 @@ const sampleListings = [
     price: 6000,
     location: "Maldives",
     country: "Maldives",
-    category: "Luxury"
+    category: "Villas",
+    tags: ["luxury", "beach", "romantic"]
   },
   {
     title: "Beachfront Villa Bali",
@@ -205,7 +220,8 @@ const sampleListings = [
     price: 2800,
     location: "Bali",
     country: "Indonesia",
-    category: "Beach Houses"
+    category: "Beach Houses",
+    tags: ["beach", "luxury"]
   },
   {
     title: "Luxury Mountain Villa",
@@ -218,7 +234,8 @@ const sampleListings = [
     price: 4500,
     location: "Swiss Alps",
     country: "Switzerland",
-    category: "Villas"
+    category: "Villas",
+    tags: ["luxury", "mountain", "scenic"]
   },
   {
     title: "Cozy English Cottage",
@@ -231,8 +248,9 @@ const sampleListings = [
     price: 950,
     location: "Lake District",
     country: "United Kingdom",
-    category: "Cottages"
-  },
+    category: "Cottages",
+    tags: ["countryside", "peaceful"]
+  }
 ];
 
 module.exports = { data: sampleListings };
