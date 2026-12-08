@@ -2,55 +2,56 @@
 
 ### Discover Stays. Create Experiences.
 
-StayScape is a full-stack accommodation booking platform inspired by Airbnb, designed to connect travelers with unique places to stay. Users can explore property listings, discover destinations, manage wishlists, share reviews, and make bookings through an intuitive interface.
-
-The platform also provides listing management capabilities, user authentication, image hosting, and administrative controls to deliver a complete accommodation marketplace experience.
+StayScape is an AI-powered accommodation booking platform inspired by Airbnb, designed to simplify property discovery and booking. It combines natural language search with traditional property browsing, allowing users to discover accommodations using conversational queries and personalized preferences.
 
 **Live Demo:** https://stay-scape-8sy8.onrender.com/listings
 
----
-
 ## ✨ Features
 
+### 🤖 AI-Powered Natural Language Search
+- Search for accommodations using everyday conversational language.
+- Understand user intent and extract relevant search criteria.
+- Identify destinations, budgets, accommodation types, and preferences.
+- Convert natural language queries into structured search filters.
+- Find relevant properties based on interpreted search requirements.
+
 ### 🏠 Property Listings
-- Browse available accommodations with detailed property information.
-- View property images, descriptions, locations, and pricing.
+- Browse accommodations with detailed property information.
+- View property descriptions, locations, images, and pricing.
 - Create, edit, and delete property listings.
 - Explore individual property details.
-- Upload and manage listing images.
+- Upload and manage property images.
 
 ### 🔐 Authentication & Authorization
 - User registration and login.
-- Secure password authentication using Passport.js.
-- Persistent user sessions with MongoDB session storage.
-- Protected routes for authenticated users.
-- Authorization checks for listing ownership and restricted actions.
+- Secure authentication using Passport.js.
+- Persistent sessions with MongoDB session storage.
+- Protected routes and ownership-based authorization.
 
 ### ❤️ Wishlist Management
-- Add properties to a personal wishlist.
-- Remove properties from saved listings.
-- Manage and revisit favorite accommodations.
+- Save favorite properties.
+- Remove properties from wishlists.
+- Manage and revisit saved accommodations.
 
 ### ⭐ Reviews & Ratings
-- Submit reviews for property listings.
-- Provide ratings and feedback.
-- Display user reviews on individual listing pages.
-- Manage reviews with appropriate authorization.
+- Submit property reviews and ratings.
+- Display customer feedback on listings.
+- Manage reviews with authorization controls.
 
 ### 📅 Booking Management
 - Book available accommodations.
 - Manage booking information.
-- Access booking-related functionality through dedicated routes.
+- Prevent duplicate bookings through booking validation.
 
-### 🛡️ Admin Dashboard
-- Dedicated administrative functionality.
+### 🛡️ Admin Management
+- Administrative access and protected functionality.
 - Manage property listings and platform content.
-- Access administrative controls through protected routes.
+- Role-based access control.
 
 ### ☁️ Cloud Image Management
-- Cloudinary integration for image uploads.
-- Store and retrieve property images through cloud storage.
+- Cloud-based image uploads using Cloudinary.
 - Multer integration for handling file uploads.
+- Efficient image storage and retrieval.
 
 ---
 
@@ -62,45 +63,46 @@ The platform also provides listing management capabilities, user authentication,
 | Frontend | EJS, HTML5, CSS3, JavaScript, Bootstrap |
 | Database | MongoDB Atlas |
 | ODM | Mongoose |
+| AI Integration | Google Gemini API (LLM) |
 | Authentication | Passport.js, Passport Local |
 | Session Management | Express Session, Connect Mongo |
 | Image Storage | Cloudinary |
 | File Uploads | Multer |
 | Validation | Joi |
 | Templating | EJS, EJS-Mate |
-| Development Tools | Nodemon, Git, GitHub |
+| Version Control | Git, GitHub |
 
 ---
 
-## 🏗️ Project Structure
+## 🏗️ Project Architecture
 
-The application follows a modular MVC-inspired structure, separating routes, controllers, database models, views, middleware, and utility functions.
+StayScape follows a modular MVC-inspired architecture that separates application logic, database operations, routing, and presentation.
 
 | Directory / File | Description |
 |---|---|
 | `controllers/` | Handles application logic and request processing. |
 | `models/` | Defines MongoDB schemas and data models. |
-| `routes/` | Organizes application endpoints and route handling. |
-| `views/` | Contains EJS templates and user interface pages. |
-| `public/` | Stores static assets such as CSS, JavaScript, and images. |
-| `middleware.js` | Contains authentication, authorization, and validation middleware. |
+| `routes/` | Organizes application endpoints. |
+| `views/` | Contains EJS templates and UI pages. |
+| `public/` | Stores static assets, stylesheets, and client-side scripts. |
 | `utils/` | Contains reusable utility functions and error handling. |
-| `init/` | Contains database initialization and seed-related resources. |
-| `tests/` | Contains application verification and test scripts. |
-| `app.js` | Main application entry point. |
-| `schema.js` | Defines request validation schemas. |
+| `init/` | Contains database initialization and seed resources. |
+| `middleware.js` | Handles authentication, authorization, and validation middleware. |
 | `cloudConfig.js` | Configures Cloudinary and image storage. |
+| `schema.js` | Defines request validation schemas. |
+| `app.js` | Main application entry point. |
 
 ---
 
 ## 🔒 Security & Validation
 
-- Passport.js for user authentication.
-- Protected routes and authorization middleware.
-- Joi schema validation for incoming data.
-- Secure HTTP-only session cookies.
+- Passport.js-based authentication.
+- Protected routes and ownership-based authorization.
+- Joi schema validation for incoming requests.
+- HTTP-only session cookies.
 - MongoDB-backed session persistence.
-- Centralized error handling and custom error responses.
+- Centralized error handling.
+- Server-side validation for critical application operations.
 
 ---
 
@@ -109,26 +111,27 @@ The application follows a modular MVC-inspired structure, separating routes, con
 StayScape uses MongoDB Atlas as its primary database, managed through Mongoose.
 
 The application maintains data for:
-- User accounts and authentication.
-- Property listings and associated information.
+- User accounts.
+- Property listings.
 - Reviews and ratings.
 - Wishlist entries.
 - Booking records.
-- User session information.
+- User sessions.
 
-Cloudinary is used to manage and store property images separately from the primary database.
+Cloudinary handles property image storage independently of the primary database.
 
 ---
 
-## 🎯 Project Highlights
+## 🌟 Project Highlights
 
-- Developed a full-stack accommodation marketplace using the MERN-related Node.js ecosystem with server-side EJS rendering.
-- Implemented authentication and authorization using Passport.js.
-- Designed modular backend architecture with separate routes, controllers, and models.
-- Integrated MongoDB Atlas for persistent data storage.
-- Implemented cloud-based image management using Cloudinary.
-- Built listing, wishlist, review, and booking functionality.
-- Incorporated validation and centralized error handling for improved application reliability.
+- Built a full-stack accommodation marketplace with AI-powered natural language search.
+- Integrated LLM-based query interpretation for intelligent property discovery.
+- Implemented structured search filtering based on user preferences and requirements.
+- Developed authentication and authorization using Passport.js.
+- Designed modular backend architecture using Express.js and MongoDB.
+- Integrated Cloudinary for cloud-based image management.
+- Implemented property listing, wishlist, review, and booking functionality.
+- Incorporated request validation and centralized error handling.
 
 ---
 
@@ -139,7 +142,7 @@ Cloudinary is used to manage and store property images separately from the prima
 Computer Engineering Graduate | Full-Stack Developer
 
 - GitHub: [@ManjushFarad](https://github.com/ManjushFarad)
-- Project Repository: [StayScape](https://github.com/ManjushFarad/Stay-Scape)
+- Repository: [StayScape](https://github.com/ManjushFarad/Stay-Scape)
 
 ---
 
